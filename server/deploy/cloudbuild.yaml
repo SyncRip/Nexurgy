@@ -1,0 +1,14 @@
+# Builds the API / worker image. Build context: server/.
+#   gcloud builds submit --config deploy/cloudbuild.yaml --substitutions _IMAGE=<region>-docker.pkg.dev/<project>/partroute/server:<tag> .
+# Runs as the dedicated partroute-build service account (logs, source read, push to the partroute repo only).
+substitutions:
+  _IMAGE: ''
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+serviceAccount: 'projects/${PROJECT_ID}/serviceAccounts/partroute-build@${PROJECT_ID}.iam.gserviceaccount.com'
+timeout: 3600s
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY

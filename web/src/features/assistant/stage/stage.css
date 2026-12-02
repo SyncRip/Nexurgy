@@ -1,0 +1,487 @@
+/* Model stage (task 11-05-model-stage-layout): the full assistant layout while the stage is open — the 3D view is the
+   main area, the chat (the same .as-panel, kept mounted) is docked at the right (resizable, collapsible), the timeline
+   runs along the bottom. Phones: the stage stacks and the chat becomes a bottom sheet. Loaded with AssistantPanel so
+   the layout never waits for the lazy three.js chunk. */
+
+.as-fullpage.as-journey-layout.ms-on {
+  grid-template-columns: minmax(0, 1fr) var(--ms-chat-w, 360px);
+}
+.as-fullpage.as-journey-layout.ms-on.ms-chat-off {
+  grid-template-columns: minmax(0, 1fr);
+}
+.as-fullpage.ms-on > .as-sessions,
+.as-fullpage.ms-on > .as-sessions-resize,
+.as-fullpage.ms-on.ms-chat-off > .as-panel,
+.as-fullpage.ms-on.ms-chat-off > .ms-chat-resize {
+  display: none !important;
+}
+.as-fullpage.ms-on > .as-panel {
+  border-left: 1px solid var(--line);
+  border-right: 0;
+}
+
+/* Grip on the chat's left edge (left of the --ms-chat-w column). */
+.ms-chat-resize.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--ms-chat-w, 360px);
+  width: 9px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  z-index: var(--z-raised);
+  touch-action: none;
+}
+.ms-chat-resize.resize-handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  background: var(--brand-cyan);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.ms-chat-resize.resize-handle:hover::before,
+.ms-chat-resize.resize-handle:active::before,
+.ms-chat-resize.resize-handle:focus-visible::before {
+  opacity: 0.8;
+}
+.ms-chat-resize.resize-handle:focus-visible {
+  outline: none;
+}
+
+.ms {
+  min-width: 0;
+  min-height: 0;
+  container: ms / inline-size; /* R17-17: the view's minimum beside the parts and the panel (below) */
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg);
+}
+.ms-loading {
+  display: grid;
+  place-items: center;
+}
+.ms-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  min-width: 0;
+}
+.ms-head-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--brand-cyan);
+  flex: none;
+}
+.ms-head-titles {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.ms-head-title {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ms-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.ms-view {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden; /* AC38: what the view shows never paints over the timeline below it */
+}
+.ms-view > .vw {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+/* The saved assembly is the interactive assembly viewer (11-27-ux-first-minutes, 拆解视图), bounded by the view box
+   like the part canvas (.vw-host), never by its own height (AC38: nothing paints over the timeline below it); the
+   structure tab's 420px / 300px floors and frame do not apply here. */
+.ms-assembly {
+  position: absolute;
+  inset: 0;
+}
+.ms-assembly > .asm-vw {
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.ms-assembly-error {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+}
+.ms-note {
+  max-width: 260px;
+  white-space: normal;
+}
+
+/* An assembly's part rows (11-27-ux-first-minutes, B1) at the left of the view, scrolling inside their own column, so
+   neither paints over the view or the timeline (AC38); stacked above the view at <= 720px (below). */
+.ms-asm {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.ms-asm.ms-asm-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The design's parameter panel (11-27-ux-first-minutes E) at the right of the view, scrolling inside its own column;
+   a sheet over the bottom of the view at <= 720px (below), opened on demand, never over the timeline (AC38). */
+.ms-asm {
+  position: relative;
+}
+.ms-asm.ms-asm-params {
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr) minmax(240px, 320px);
+}
+.ms-asm.ms-asm-solo.ms-asm-params {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+}
+/* R17-17: a stage of at most 1000px (1440 with the chat open: 848px, 648px with the widest chat) left the view 268px
+   (68px) between the list and the panel. There the list sits above the panel in one right column and the view keeps
+   the whole height: at least 388px wide, the same with and without the list (a late list never resizes the view).
+   Not on phones (<= 720px, ParameterPanel's PHONE_QUERY): the list stacks and the panel is a sheet. */
+@media (min-width: 721px) {
+  @container ms (max-width: 1000px) {
+    .ms-asm.ms-asm-params,
+    .ms-asm.ms-asm-solo.ms-asm-params {
+      grid-template-columns: minmax(0, 1fr) clamp(260px, 36%, 300px);
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas: 'view parts' 'view params';
+    }
+    .ms-asm.ms-asm-params > .ms-view {
+      grid-area: view;
+    }
+    .ms-asm.ms-asm-params > .ms-parts {
+      grid-area: parts;
+      max-height: 40dvh;
+      border-right: 0;
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .ms-asm.ms-asm-params > .ms-params {
+      grid-area: params;
+    }
+  }
+}
+.ms-params {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+.ms-params > .fm-params {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 10px;
+}
+.ms-parts {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.ms-parts-head {
+  margin: 0;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* part rows (PartList: the stage and the chat card's part header) */
+.pl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+  font-size: var(--fs-12);
+}
+.pl-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-planned .pl-name {
+  color: var(--text-2);
+}
+.pl-count {
+  font-variant-numeric: tabular-nums;
+}
+.pl-open {
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-1);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pl-open:hover,
+.pl-open.on {
+  border-color: var(--brand-cyan);
+  background: var(--surface-2);
+}
+.pl-open:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 1px;
+}
+.pl-state {
+  justify-self: end;
+  white-space: nowrap;
+}
+.pl-meta {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* timeline */
+.ms-tl {
+  --ms-lane-w: 84px;
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+  max-height: 42dvh;
+  overflow-y: auto;
+}
+.ms-tl-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ms-scrub {
+  flex: 1 1 auto;
+  min-width: 80px;
+  accent-color: var(--brand-cyan);
+}
+.ms-pos {
+  white-space: nowrap;
+}
+.ms-tl-empty {
+  margin: 0;
+}
+.ms-lanes {
+  display: grid;
+  grid-auto-rows: 26px;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px 4px 6px; /* room for a chip's focus ring inside the scroller (AC35: focus stays visible) */
+  /* a chip scrolled or focused into view stops beside the sticky lane labels, never under them (AC35) */
+  scroll-padding-left: calc(var(--ms-lane-w) + 4px);
+}
+.ms-lane-label {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-raised);
+  align-self: center;
+  padding-right: 6px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.ms-ev {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 var(--fs-11) / 1 var(--font-mono, ui-monospace, monospace);
+  cursor: pointer;
+}
+.ms-ev svg {
+  width: 14px;
+  height: 14px;
+}
+.ms-ev.ok { border-color: var(--ok); background: var(--ok-soft); }
+.ms-ev.warn { border-color: var(--warn); background: var(--warn-soft); }
+.ms-ev.err { border-color: var(--err); background: var(--err-soft); }
+.ms-ev.pending { border-color: var(--pending); background: var(--pending-soft); }
+.ms-ev.reused { border-style: dashed; } /* a part this run did not model */
+.ms-ev.on {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 1px;
+}
+.ms-ev:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+.ms-detail {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ms-detail > p {
+  margin: 0;
+}
+.ms-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.ms-finding {
+  width: 100%;
+  text-align: left;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-1);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-12);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ms-finding:hover:not(:disabled),
+.ms-finding.on {
+  border-color: var(--brand-cyan);
+  background: var(--surface-2);
+}
+.ms-finding:disabled {
+  cursor: default;
+}
+
+/* phones: the stage stacks; the chat, closed until asked for, is a bottom sheet in the page's column BELOW the stage,
+   never over it (AC35: an overlay hid the timeline and most of the view). The page is a flex column there
+   (assistant.css): the stage takes the remaining height, so the view's 1fr row is definite (the absolute viewer host
+   has a height), and the view keeps a floor however tall the timeline grows (RC-07, RQ-07 option A) — 200px, 120px
+   beside the open chat; a stage shorter than that scrolls inside itself, so its controls stay reachable. */
+@media (max-width: 767px) {
+  .as-fullpage.as-journey-layout.ms-on,
+  .as-fullpage.as-journey-layout.ms-on.ms-chat-off {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .as-fullpage.ms-on > .ms {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    grid-template-rows: auto minmax(200px, 1fr) auto;
+  }
+  .as-fullpage.ms-on:not(.ms-chat-off) > .ms {
+    grid-template-rows: auto minmax(120px, 1fr) auto;
+  }
+  .as-fullpage.ms-on > .ms-chat-resize {
+    display: none;
+  }
+  .as-fullpage.ms-on:not(.ms-chat-off) > .as-panel {
+    flex: none;
+    height: min(45dvh, 420px);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: var(--r-3) var(--r-3) 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+    background: var(--surface);
+  }
+  .ms-head {
+    padding: 4px 6px;
+    gap: 4px 6px;
+  }
+  .ms-head .btn,
+  .ms-tl-controls .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .ms-back > span {
+    display: none;
+  }
+  .ms-view .vw-toolbar .seg,
+  .ms-view .asm-vw-toolbar .seg {
+    display: none;
+  }
+  /* R17-16: the 拆解 toggle is icon-only (its name stays in aria-label and title), so the toolbar keeps one row */
+  .ms-view .asm-vw-explode-label {
+    display: none;
+  }
+  .ms-tl {
+    --ms-lane-w: 64px;
+    max-height: 38dvh;
+  }
+  /* an assembly's view keeps its floor under the stacked part list (at most 128px, <= 720px) */
+  .as-fullpage.ms-on > .ms.ms-asm-stage {
+    grid-template-rows: auto minmax(328px, 1fr) auto;
+  }
+  .as-fullpage.ms-on:not(.ms-chat-off) > .ms.ms-asm-stage {
+    grid-template-rows: auto minmax(248px, 1fr) auto;
+  }
+}
+
+/* B1 (AC7): at <= 720px the part list stacks above the view, a short scrolling strip */
+@media (max-width: 720px) {
+  .ms-asm {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .ms-parts {
+    max-height: 128px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ms-asm.ms-asm-params,
+  .ms-asm.ms-asm-solo.ms-asm-params {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the parameter sheet: a bar at the bottom of the view until opened, then at most 70% of it, scrolling inside */
+  .ms-params {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    max-height: 70%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: var(--r-3) var(--r-3) 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+  }
+}

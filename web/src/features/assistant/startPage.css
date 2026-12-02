@@ -1,0 +1,69 @@
+/* 11-27-ux-first-minutes F1 / F2 (design §8): the start page's scope statement (two lines, a dismiss button, this
+   server's stages in a closed disclosure) and the examples by input type under the input. A card never sends. */
+.fm-scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+}
+.fm-scope-lines { display: grid; gap: 4px; min-width: 0; }
+.fm-scope-lines > p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+.fm-scope-lines > p:first-child { color: var(--text); }
+.fm-scope-dismiss { white-space: nowrap; }
+.fm-scope-details { grid-column: 1 / -1; min-width: 0; font-size: var(--fs-12); }
+.fm-scope-details > summary { cursor: pointer; color: var(--text-2); }
+.fm-scope-details > p { margin: 6px 0 0; }
+.fm-scope-stages { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.fm-scope-stages > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.fm-scope-stage { min-width: 0; overflow-wrap: anywhere; }
+.fm-scope-state { font-size: var(--fs-11); padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-2); }
+.fm-scope-state.st-available { color: var(--ok); border-color: var(--ok); }
+.fm-scope-state.st-unavailable { color: var(--err); border-color: var(--err); }
+.fm-scope-state.st-unknown { color: var(--warn); border-color: var(--warn); }
+
+.fm-examples { display: grid; gap: 6px; min-width: 0; }
+.fm-examples > h3 {
+  margin: 0;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fm-examples-hint { margin: 0; font-size: var(--fs-12); color: var(--text-2); }
+.fm-examples-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; min-width: 0; }
+.fm-example {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fm-example:hover { border-color: var(--accent); }
+.fm-example[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+.fm-example-title { font-size: var(--fs-13); font-weight: 600; }
+.fm-example-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  line-height: 1.4;
+}
+.fm-example-attach,
+.fm-examples-filled { font-size: var(--fs-11); color: var(--text-3); overflow-wrap: anywhere; line-height: 1.4; }
+.fm-examples-filled { margin: 0; color: var(--accent); }

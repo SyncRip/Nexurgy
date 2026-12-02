@@ -1,0 +1,18 @@
+Nexurgy modeling guidance
+===========================
+
+The markdown files in this directory are adapted from the discipline documents of SimpleCADAPI:
+
+  Project:  SimpleCADAPI (https://github.com/PhySpace/SimpleCADAPI)
+  Path:     docs/skill/references/discipline/
+  Commit:   0fd2e06a3a12c0e9b92ca711f376d5856d7b1347 (2026-10-25)
+  License:  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+Changes made (Apache-2.0 section 4(b)): the text was rewritten for Nexurgy's typed operations, op ids, edge
+selectors, requirements and kernel error codes; material that has no Nexurgy equivalent (SimpleCADAPI function
+names, query language, graph replay, notebook cells, render checks) was removed; some files were merged or shortened;
+statements about Nexurgy behavior were written from the Nexurgy source and are labelled as kernel contract or
+modeling guidance. The adapted files are not endorsed by the SimpleCADAPI authors.
+
+Per-file origin is in the `source` line of each file's frontmatter. The original files carry no separate NOTICE file;
+the repository's LICENSE (Apache-2.0) applies to them.

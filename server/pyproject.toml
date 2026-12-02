@@ -1,0 +1,122 @@
+[project]
+name = "partroute-server"
+version = "0.4.0"
+description = "Nexurgy v0.4 backend: projects, cloud CAD kernel, AI modeling, workflows"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0.30",
+  "alembic>=1.13",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "python-multipart>=0.0.9",
+  "pypdfium2==5.10.1",
+  "argon2-cffi>=23.1",
+  # The one CAD library of the API process: bare OCP, OCCT 7.9.3 without VTK. No build123d / CadQuery here: they run
+  # only in their tool worker environments (cad_engines/README.md).
+  "cadquery-ocp-novtk==7.9.3.1.1",
+  # Imported by app/ directly; until package 4 they came in through build123d (same versions as the 0.12 lock).
+  "ezdxf==1.4.4",
+  "numpy>=2.4",
+  "scipy>=1.17",
+  "fonttools>=4.66",
+  "pillow>=12.2",
+  "typing-extensions>=4.12",
+  "google-genai>=1.0",
+  "openai>=1.50",
+  # Agent tool_agent runtime (P1). Pinned: framework imports live only in app/ai/harness/tool_agent.py.
+  "pydantic-ai-slim[openai,google]==2.55.0",
+  "httpx>=0.27",
+  "python-dotenv>=1.0",
+  "ezdwg==0.12.12 ; (platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'darwin'",
+  "cryptography>=44",
+  # Raster drawing recognition (app/recognition/raster.py): line / circle / quad detection. Apache-2.0. Pinned.
+  "opencv-python-headless==4.14.0.94",
+]
+
+[project.optional-dependencies]
+gcs = ["google-cloud-storage>=2.18"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "import-linter>=2.0"]
+guidance-mcp = [
+    "mcp>=1.2,<3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "db: needs PostgreSQL (assigned automatically from the migrated fixture)",
+  "cad: starts a CAD tool worker process (static rules + tests/tiers.json)",
+  "slow: measured at or above the slow threshold of tests/tiers.json",
+]
+
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "Layers: api > workflow > services > ai > domain > cad"
+type = "layers"
+layers = ["app.api", "app.workflow", "app.services", "app.ai", "app.domain", "app.cad"]
+# Baseline of 2026-11-20 taken from lint-imports (research/04-import-layers.md): remove entries, never add.
+ignore_imports = [
+  "app.ai.engineering_design_agent -> app.services.assistant_context",
+  "app.ai.engineering_design_agent -> app.services.engineering_design",
+  "app.ai.orchestrator_agent -> app.services.deliverables",
+  "app.ai.orchestrator_agent -> app.services.scope",
+  "app.ai.prompts -> app.services.feature_flags",
+  "app.ai.spec_agent -> app.services.source_reader",
+  "app.ai.spec_agent -> app.services.spec_identity",
+  "app.ai.surface_bodies -> app.services.feature_flags",
+  "app.ai.workflow_edit_agent -> app.workflow.edit",
+  "app.ai.workflow_edit_agent -> app.workflow.graph",
+  "app.ai.workflow_edit_agent -> app.workflow.nodes",
+  "app.cad.assembly_drawing -> app.domain.hashing",
+  "app.cad.drafting -> app.ai.limits",
+  "app.services.agent_profiles -> app.workflow.engine",
+  "app.services.agent_runtime -> app.workflow.engine",
+  "app.services.agent_runtime -> app.workflow.nodes",
+  "app.services.ai_model_graph -> app.workflow.nodes",
+  "app.services.approval_requests -> app.workflow.engine",
+  "app.services.assembly_ai -> app.api.workflows",
+  "app.services.assembly_ai -> app.workflow.engine",
+  "app.services.assembly_manufacturing -> app.workflow.engine",
+  "app.services.assembly_manufacturing -> app.workflow.handlers",
+  "app.services.assembly_manufacturing -> app.workflow.nodes",
+  "app.services.assistant -> app.api.workflows",
+  "app.services.assistant -> app.workflow.engine",
+  "app.services.assistant -> app.workflow.graph",
+  "app.services.assistant -> app.workflow.templates",
+  "app.services.assistant_context -> app.workflow.edit",
+  "app.services.assistant_context -> app.workflow.graph",
+  "app.services.assistant_refs -> app.workflow.edit",
+  "app.services.checkpoints -> app.workflow.engine",
+  "app.services.collaboration -> app.api.workflows",
+  "app.services.collaboration -> app.workflow.engine",
+  "app.services.collaboration -> app.workflow.graph",
+  "app.services.collaboration -> app.workflow.nodes",
+  "app.services.knowledge -> app.workflow.engine",
+  "app.services.lifecycle -> app.workflow.engine",
+  "app.services.orchestrator -> app.api.workflows",
+  "app.services.run_templates -> app.workflow.graph",
+  "app.services.run_templates -> app.workflow.nodes",
+  "app.services.tasks -> app.workflow.engine",
+  "app.services.templates -> app.workflow.graph",
+  "app.services.templates -> app.workflow.nodes",
+  "app.services.workflow_design -> app.workflow.engine",
+]
+
+[[tool.importlinter.contracts]]
+id = "pure-layers-no-database"
+name = "cad, ai, domain and recognition never import app.models or app.db (directory-structure.md)"
+type = "forbidden"
+source_modules = ["app.cad", "app.ai", "app.domain", "app.recognition"]
+forbidden_modules = ["app.models", "app.db"]
+allow_indirect_imports = true

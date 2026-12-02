@@ -1,0 +1,133 @@
+/* CAD tools: the project tool policy, the operation modeling loop and the running tool change. */
+
+.ct-settings {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  min-width: 0;
+}
+.ct-settings-title {
+  font-weight: 600;
+  font-size: var(--fs-13);
+  overflow-wrap: anywhere;
+}
+.ct-settings-title > svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  color: var(--measure);
+}
+.ct-settings-desc {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  overflow-wrap: anywhere;
+}
+.ct-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px 12px;
+  align-items: start;
+  min-width: 0;
+}
+.ct-fields > .callout {
+  grid-column: 1 / -1;
+}
+.ct-allowed {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ct-allowed legend {
+  padding: 0;
+  margin-bottom: 5px;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text-2);
+}
+.ct-check {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ct-op {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ct-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 2px 0 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-line > svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--text-3);
+}
+/* An icon and one sentence: the sentence wraps beside the icon instead of dropping below it. */
+.ct-line > svg + span:only-of-type {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ct-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.ct-facts .chip > svg,
+.ct-ops .chip > svg,
+.ct-decision > svg {
+  width: 12px;
+  height: 12px;
+}
+.ct-decision > svg {
+  vertical-align: -2px;
+}
+.ct-ops {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.ct-ops > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--line-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-detail {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.ct-best {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ct-switch {
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-2);
+  min-width: 0;
+}

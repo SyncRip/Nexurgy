@@ -1,0 +1,29 @@
+/* Conversation checkpoints: branch switcher, conflict choices, folded-branch preview (11-05-conversation-checkpoints). */
+.ck-branches {
+  margin: 0 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: var(--fs-12);
+}
+.ck-branches > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.ck-branches > summary svg { width: 14px; height: 14px; flex: none; }
+.ck-branches ul { list-style: none; margin: 0; padding: 0 10px 8px; display: grid; gap: 4px; }
+.ck-branches li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ck-branches li.active .ck-branch-name { font-weight: 600; }
+.ck-branch-name { flex: 1; min-width: 0; }
+.ck-conflicts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ck-conflicts > li { border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+.ck-choices { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ck-branch-messages { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-height: 40vh; overflow: auto; }
+.ck-branch-messages > li { border-left: 2px solid var(--line-2); padding-left: 8px; }
+.ck-branch-messages > li.user { border-left-color: var(--accent, var(--line-2)); }
+.ck-branch-messages p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ck-result-actions { margin-top: 2px; }

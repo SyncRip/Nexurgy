@@ -1,0 +1,186 @@
+{
+  "schema": "eval-graders-sources/1",
+  "note": "Byte copies of the unified-cad oracles and their import closure (E3 design 5.1); run.py is the only file that is not a copy. Refresh a copy from its source and its sha256 here; tests/test_eval_graders.py checks both.",
+  "files": {
+    "unified-cad/case_judge.py": {
+      "source": "validation/unified-cad/case_judge.py",
+      "sha256": "e04917a46ff80a2821dd1ca32f77aa1ebb5a6f8aea8559fc6e4e67ee13830aa9"
+    },
+    "unified-cad/imported-edits/IE01/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE01/oracle.py",
+      "sha256": "58db1b92242b20feba242079301025b00bef487676f4de4b0525ed055cb9f110"
+    },
+    "unified-cad/imported-edits/IE02/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE02/oracle.py",
+      "sha256": "b3d90382ffcf47e9eb8e10dc0292eb9be3c2042f9be12610662099ac885125bb"
+    },
+    "unified-cad/imported-edits/IE03/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE03/oracle.py",
+      "sha256": "6509b38257d4bf91cfb49395a738e3ea93678a6aefa15a1961da45398dd1093a"
+    },
+    "unified-cad/imported-edits/IE04/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE04/oracle.py",
+      "sha256": "69c9cd44cde6b4417d04545d4d7685f5dff924b16e2d6cef204247ee0fd7806e"
+    },
+    "unified-cad/imported-edits/IE05/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE05/oracle.py",
+      "sha256": "ee7a6411a5bd91f5799d33510112a23f44b7a49485d911a9b16bce75f6627d7f"
+    },
+    "unified-cad/imported-edits/IE06/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE06/oracle.py",
+      "sha256": "0f5d5abc73383f1e21f8311507df6c66db5e97160e60bc0e3709baa26a8d37eb"
+    },
+    "unified-cad/imported-edits/IE07/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE07/oracle.py",
+      "sha256": "b8601cba914501c8930d4a17361f7b43a49bf925bbaa78277dcda1fa226eb6f8"
+    },
+    "unified-cad/imported-edits/IE08/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE08/oracle.py",
+      "sha256": "a85eca23823d1e799aab2a3e3b5f62161d7a3b431aefdfe369ce5b5cfcad356f"
+    },
+    "unified-cad/imported-edits/IE09/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE09/oracle.py",
+      "sha256": "c489e998e47914a740a87f6ef113e3a89c7e0ab2d4f073736bc1000d4dc7db9a"
+    },
+    "unified-cad/imported-edits/IE10/oracle.py": {
+      "source": "validation/unified-cad/imported-edits/IE10/oracle.py",
+      "sha256": "3956fc2782c2e962938cebabe9cd734ffaf9a422f29ff4538bdde9011e87d93b"
+    },
+    "unified-cad/oracle.py": {
+      "source": "validation/unified-cad/oracle.py",
+      "sha256": "b041722244eb39ae99ea6aba3df7aa4e2cb3b9980b17acd8697186350d210e4e"
+    },
+    "unified-cad/orientation/OR01/oracle.py": {
+      "source": "validation/unified-cad/orientation/OR01/oracle.py",
+      "sha256": "871c13a40cf81bfd1b74951e7d447501cf560726631760ccd7093d8922bc0ae7"
+    },
+    "unified-cad/orientation/OR02/oracle.py": {
+      "source": "validation/unified-cad/orientation/OR02/oracle.py",
+      "sha256": "772b173f55e5ffb03e4cf2c2e35fd35a24c624d81f40d15d0cd24aca2981401f"
+    },
+    "unified-cad/orientation/OR03/oracle.py": {
+      "source": "validation/unified-cad/orientation/OR03/oracle.py",
+      "sha256": "91bf2c67784600dddf01cc10b4377cd243b292c4be0d07f5a73e4002a184cbd2"
+    },
+    "unified-cad/orientation/OR04/oracle.py": {
+      "source": "validation/unified-cad/orientation/OR04/oracle.py",
+      "sha256": "26cd7533931324e2917f0574efe42f2cd31bccd5c2a044d8398faeb490bd4bd0"
+    },
+    "unified-cad/orientation/orient_judge.py": {
+      "source": "validation/unified-cad/orientation/orient_judge.py",
+      "sha256": "5aa295fb2b1e2b4723b37b0f6725f9a5eca34e7085e5c5003a79f4547ae34035"
+    },
+    "unified-cad/params/oracle_params.py": {
+      "source": "validation/unified-cad/params/oracle_params.py",
+      "sha256": "e04b6d2a3f18b0c87b5c9383054d062f1b778b0bb37d522c1ff9451b255c0d7e"
+    },
+    "unified-cad/real-ai/AI01/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI01/oracle.py",
+      "sha256": "5355fba5235c4fbd7d1acc3b945e84d251b630d255d15afc932a1f3141487774"
+    },
+    "unified-cad/real-ai/AI02/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI02/oracle.py",
+      "sha256": "7e58aabca325068a5eb1c7a4d0cad6565f6201b48eb165ccb95fe532e9a5429b"
+    },
+    "unified-cad/real-ai/AI03/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI03/oracle.py",
+      "sha256": "b757371e46a6265dbb49d009f2660e9dae9d9aef9510b29604b898fbd3f6d558"
+    },
+    "unified-cad/real-ai/AI04/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI04/oracle.py",
+      "sha256": "f13280afb0a3f1db6ae4a8453ab6ed0ef65c21b9d7eee34fd624c943733d2aac"
+    },
+    "unified-cad/real-ai/AI05/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI05/oracle.py",
+      "sha256": "6ed0e27b92c6d21265705896bf344afce9008893ac563d472f2b7fe27c0027cc"
+    },
+    "unified-cad/real-ai/AI06/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI06/oracle.py",
+      "sha256": "4d6db91641a5abc2963678b01760955527974de0ec09237897710aa3f4bac9eb"
+    },
+    "unified-cad/real-ai/AI07/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI07/oracle.py",
+      "sha256": "9371821e89296b28aade35eea8047abf79e3336383c16c0c50c16a332841bf25"
+    },
+    "unified-cad/real-ai/AI11/base_build.py": {
+      "source": "validation/unified-cad/real-ai/AI11/base_build.py",
+      "sha256": "52193156e4e6df4ed1d41b109d15c7000c482587623f715d08ff4271e0105c47"
+    },
+    "unified-cad/real-ai/AI11/oracle.py": {
+      "source": "validation/unified-cad/real-ai/AI11/oracle.py",
+      "sha256": "e91854d1a78c7f7548dc0c9d8ef2ada89c6870176844ad8a2400960d9b033561"
+    },
+    "unified-cad/real-ai/ai01_03_oracle_base.py": {
+      "source": "validation/unified-cad/real-ai/ai01_03_oracle_base.py",
+      "sha256": "41be5e08203cbef059df83961b3075bf90ba0d202074e9175fa8d17eb20313cf"
+    },
+    "unified-cad/real-ai/common_ai07_08_11.py": {
+      "source": "validation/unified-cad/real-ai/common_ai07_08_11.py",
+      "sha256": "8b8b619a9c10f62ef347190931dbda5128293980f097e45730ed842a199b91c9"
+    },
+    "unified-cad/real-ai/step_write_ai07_08_11.py": {
+      "source": "validation/unified-cad/real-ai/step_write_ai07_08_11.py",
+      "sha256": "30223591fa70e8f77be558925133db954c2e390362f4c996e7f0e4bb6aaaed63"
+    },
+    "unified-cad/repair-inducing/RI01/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI01/oracle.py",
+      "sha256": "6cfb346bf236863a5e1972c75832223cd0b1e209b7d5d366b51e1028589b9ed7"
+    },
+    "unified-cad/repair-inducing/RI02/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI02/oracle.py",
+      "sha256": "8b8855db35ce29c807e8d0f321c255e027e452d45cf8e5f83a10c20850a17b6c"
+    },
+    "unified-cad/repair-inducing/RI03/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI03/oracle.py",
+      "sha256": "2a077f56d5e21e466c4eca778f6f491bf6623d7bf29bf318c50b11f60e4327d3"
+    },
+    "unified-cad/repair-inducing/RI04/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI04/oracle.py",
+      "sha256": "a682be9dc6e2c97fcd4de234887a07c57bf32028369191bb9136feaa853e53ff"
+    },
+    "unified-cad/repair-inducing/RI05/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI05/oracle.py",
+      "sha256": "5a21359bc93fed16da0d3901ee07a64517460e0625e919453229b15033914b6b"
+    },
+    "unified-cad/repair-inducing/RI06/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI06/oracle.py",
+      "sha256": "8db32a18ba8bfe15693e51836324e3f8851060e5cc0a284dac26b5c35203458f"
+    },
+    "unified-cad/repair-inducing/RI07/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI07/oracle.py",
+      "sha256": "19a817ca4cf3ef12ea58538a96745c865474ae131b6cc964e1c8563fd45ec61f"
+    },
+    "unified-cad/repair-inducing/RI08/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI08/oracle.py",
+      "sha256": "94ca4fbe181232b9cbc8d9ed0d8e15cf03ade1ff96397a0f23af798d7d71394c"
+    },
+    "unified-cad/repair-inducing/RI09/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI09/oracle.py",
+      "sha256": "aa8305116fa48edc6d6154fb159254f4c0ec4a955ca95bb59713b46ab4b52587"
+    },
+    "unified-cad/repair-inducing/RI10/oracle.py": {
+      "source": "validation/unified-cad/repair-inducing/RI10/oracle.py",
+      "sha256": "064c9a2e748be7d3f31bb03cdf9a7f8e7333c2db9bffb3e54467513b805a5551"
+    },
+    "unified-cad/seeded-wrong/SW01/oracle.py": {
+      "source": "validation/unified-cad/seeded-wrong/SW01/oracle.py",
+      "sha256": "2fd90f249a8ea199d17c597f6c0c1bd75666fcf40c0894aa0e5cec47741895fe"
+    },
+    "unified-cad/seeded-wrong/SW02/oracle.py": {
+      "source": "validation/unified-cad/seeded-wrong/SW02/oracle.py",
+      "sha256": "c35a0998b277788a7ae415a1104fa017bb1c424dc93d6d23fc4e3b5ec0621b3d"
+    },
+    "unified-cad/seeded-wrong/SW03/oracle.py": {
+      "source": "validation/unified-cad/seeded-wrong/SW03/oracle.py",
+      "sha256": "12f61639aac597d6ea00f13d22fce118e0f7bde8d35730522cf87ccc5c53a3f5"
+    },
+    "unified-cad/seeded-wrong/SW04/oracle.py": {
+      "source": "validation/unified-cad/seeded-wrong/SW04/oracle.py",
+      "sha256": "8a19feb79ab77cf69047b4ce3d09e206573dde4227ea22bacf375fc2a73d102e"
+    },
+    "unified-cad/smoke/SM01/oracle.py": {
+      "source": "validation/unified-cad/smoke/SM01/oracle.py",
+      "sha256": "b77341fd9b51e323398c0c925a1b85d3c6ef6490894032d5a3ce663b78078586"
+    }
+  }
+}

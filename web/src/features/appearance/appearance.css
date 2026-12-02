@@ -1,0 +1,142 @@
+/* Appearance panel and export dialog (features/appearance). Tokens only; layouts wrap at phone width. */
+
+.look-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.look-sec {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.look-sec h4 {
+  margin: 0;
+  font-size: var(--fs-13);
+}
+.look-sec h5 {
+  margin: 4px 0 0;
+}
+.look-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.look-target {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.look-target .check,
+/* Options with an explanation wrap inside the dialog / panel instead of running past its edge (.check is nowrap). */
+.look-mode {
+  align-items: flex-start;
+  white-space: normal;
+  min-width: 0;
+}
+.look-mode input {
+  flex: none;
+  margin-top: 3px;
+}
+.look-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 24px;
+}
+.look-warn-text {
+  margin: 0;
+  color: var(--warn);
+}
+.look-swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-1);
+  border: 1px solid var(--line-2);
+  vertical-align: middle;
+}
+.look-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.look-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.look-picker {
+  width: 40px;
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  cursor: pointer;
+}
+.look-hex {
+  width: 110px;
+  text-transform: uppercase;
+}
+.look-opacity {
+  display: grid;
+  gap: 4px;
+}
+.look-actions {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.look-list,
+.look-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.look-row {
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  min-width: 0;
+}
+.look-row.warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.look-row-target {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.look-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.look-history-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.look-history-row .grow {
+  flex: 1;
+  min-width: 0;
+}
+.look-manifest {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+}
+.look-manifest code {
+  overflow-wrap: anywhere;
+}

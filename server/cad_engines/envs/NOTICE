@@ -1,0 +1,20 @@
+Nexurgy CAD tool environments
+===============================
+
+The locks in this directory install third-party packages into isolated worker environments (var/engine-envs/*).
+Nexurgy runs them as separate processes and does not modify them. This file records the dependency that a lock
+names directly and whose notice is not covered elsewhere; the license text of every installed package ships in its
+own dist-info directory inside the environment.
+
+SimpleCADAPI (environment "scad": scad.in, scad.linux-x86_64.lock, scad.macos-arm64.lock)
+
+  Project:  SimpleCADAPI (https://github.com/PhySpace/SimpleCADAPI)
+  Version:  2.2.7 (PyPI wheel, installed unmodified with the "verify" extra)
+  Author:   倪旌哲 <nijingzhe@zju.edu.cn>
+  License:  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0); full text in
+            simplecadapi-2.2.7.dist-info/licenses/LICENSE of the installed wheel. The wheel ships no NOTICE file.
+  Contains: a native engine (simplecadapi._cpp) that links Open CASCADE Technology 7.9.3 statically
+            (OCCT: LGPL-2.1 with the Open CASCADE exception).
+
+Nexurgy's modeling guidance also adapts SimpleCADAPI documentation; that use is recorded separately in
+server/app/modeling_guidance/content/NOTICE.

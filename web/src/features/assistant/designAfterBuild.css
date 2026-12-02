@@ -1,0 +1,44 @@
+/* 11-27-ux-first-minutes D (design §6.3, §6.4): the values an ended request's adopted design used, under its final
+   answer — the adopted-mode form and the confirmed values with their checks. */
+.fm-after-build { display: grid; gap: 10px; min-width: 0; margin-top: 10px; }
+
+/* A prefilled value is the design's own value: normal text, never placeholder styling. */
+.as-design-custom > .input.as-design-prefill { color: var(--text); font-style: normal; }
+.as-design-option.as-design-prefill .as-design-option-label { color: var(--text); }
+
+.fm-confirmed { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-2); }
+.fm-confirmed > h4 { margin: 0; font-size: var(--fs-13); }
+.fm-confirmed > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fm-confirmed > ul > li { display: grid; gap: 2px; min-width: 0; }
+.fm-confirm-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.fm-confirm-line > * { overflow-wrap: anywhere; }
+.fm-confirm-state { font-size: var(--fs-11); padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); }
+.fm-confirm-state.st-checked { color: var(--ok); border-color: var(--ok); }
+.fm-confirm-state.st-failed { color: var(--err); border-color: var(--err); background: var(--err-soft); }
+.fm-confirm-state.st-pending { color: var(--warn); border-color: var(--warn); }
+.fm-confirm-check { color: var(--text-3); font-size: var(--fs-12); overflow-wrap: anywhere; }
+/* E (design §7.2): the parameter panel. Each row: label and value with its unit, then its bounds, whether it moves
+   other parts and its covering check; an inline refusal under it. Phones (fm-params-phone, <= 720px) stack each row
+   and keep 44px touch targets; on the stage the panel is a sheet there (stage.css places it). */
+.fm-param-rows { display: grid; gap: 12px; min-width: 0; }
+.fm-param-row { display: grid; grid-template-columns: minmax(96px, 1fr) minmax(120px, 180px); align-items: center; gap: 4px 10px; min-width: 0; }
+.fm-param-label { font-size: var(--fs-13); font-weight: 600; overflow-wrap: anywhere; }
+.fm-param-value { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.fm-param-value > .input { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.fm-param-value > .input.as-design-prefill { color: var(--text); font-style: normal; }
+.fm-param-unit { flex: none; color: var(--text-2); font-size: var(--fs-12); }
+.fm-param-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; color: var(--text-2); }
+.fm-param-meta > * { overflow-wrap: anywhere; }
+.fm-param-check { font-size: var(--fs-11); padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; }
+.fm-param-check.ck-not_checked { color: var(--warn); border-color: var(--warn); }
+.fm-param-row > .error-text { grid-column: 1 / -1; margin: 0; }
+.fm-param-refused { display: grid; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid var(--err); border-radius: var(--r-2); background: var(--err-soft); }
+.fm-param-refused > p { margin: 0; }
+.fm-param-not-sent { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.fm-param-not-sent p, .fm-param-not-sent ul { margin: 0; }
+.fm-param-not-sent ul { display: grid; gap: 2px; padding-inline-start: 18px; }
+.fm-param-toggle { margin-left: auto; }
+.fm-params-phone .fm-param-row { grid-template-columns: minmax(0, 1fr); }
+.fm-params-phone .fm-param-value > .input,
+.fm-params-phone .as-design-actions > .btn,
+.fm-params-phone .fm-param-toggle { min-height: 44px; }

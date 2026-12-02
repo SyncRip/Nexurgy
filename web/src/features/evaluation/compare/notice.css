@@ -1,0 +1,3 @@
+/* The card notice of the requester's comparison (CompareContext.tsx); the panel's own styles load with it (compare.css). */
+.as-compare-notice { align-items: center; flex-wrap: wrap; }
+.as-compare-notice > .grow { flex: 1 1 180px; min-width: 0; }

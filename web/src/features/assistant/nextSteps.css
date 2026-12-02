@@ -1,0 +1,12 @@
+/* 11-27-ux-first-minutes F3 (design §8, AC27): the next-step chips under a succeeded request's final reply, beside its
+   follow-ups: a label, then up to three chips that wrap; phones (<= 720px) stack them full width with 44px targets. */
+.fm-next { display: grid; gap: 6px; min-width: 0; margin-top: 10px; }
+.fm-next-title { color: var(--text-2); font-size: var(--fs-12); font-weight: 600; }
+.fm-next-list { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+.fm-next-chip { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.fm-next-status { margin: 0; }
+
+@media (max-width: 720px) {
+  .fm-next-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fm-next-chip { min-height: 44px; justify-content: flex-start; }
+}

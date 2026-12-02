@@ -1,0 +1,51 @@
+/* Settings → Evaluation → Lists and order. Every row wraps inside its own box so the view never widens the page at
+   375 px; the entry and step lists show their numbers inside the row (no list markers). */
+.rt-view { min-width: 0; }
+.rt-meta { display: grid; gap: 2px; min-width: 0; }
+.rt-reason { margin: 0; color: var(--text-2); font-size: var(--fs-12); }
+.rt-reason-field { max-width: 640px; }
+.rt-refused { margin: 0; padding-left: 18px; font-size: var(--fs-12); color: var(--text-2); overflow-wrap: anywhere; }
+.rt-current { display: grid; gap: 8px; min-width: 0; }
+.rt-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.rt-fit-list, .rt-switch-list { margin: 0; padding: 0; list-style: none; }
+.rt-switches { display: grid; gap: 4px; }
+.rt-switch-list { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); }
+.rt-switch-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rt-entries, .rt-steps, .rt-versions { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rt-entry > .rt-pos { min-width: 1.5em; color: var(--text-3); }
+.rt-entry > .rt-codes, .rt-entry > .rt-entry-warning { flex-basis: 100%; margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.rt-entry-actions { display: flex; gap: 2px; margin-left: auto; }
+.rt-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.rt-add > .select { flex: 1 1 220px; min-width: 0; max-width: 100%; }
+.rt-chains { display: grid; gap: 10px; min-width: 0; }
+.rt-chains > p { margin: 0; }
+.rt-chain { display: grid; gap: 6px; min-width: 0; }
+.rt-chain > h3, .rt-history > h3 { margin: 0; font-size: var(--fs-13); font-weight: 600; overflow-wrap: anywhere; }
+.rt-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--r-1); }
+.rt-step-n { font-weight: 600; color: var(--text-2); font-size: var(--fs-12); }
+.rt-history { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); }
+.rt-version { display: grid; gap: 4px; min-width: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rt-version:last-child { border-bottom: 0; }
+.rt-history-entries { margin: 0; padding-left: 20px; }
+/* The takeover switch (final fallback panel) and the Takeovers view: rows are wrapped cards, never a wide table; only the
+   totals table scrolls, inside its own box. */
+.rt-takeover > .check { white-space: normal; overflow-wrap: anywhere; }
+.rt-reason-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; min-width: 0; }
+.rt-reason-filter > .field { min-width: 0; flex: 1 1 160px; }
+.rt-totals .num { text-align: right; font-variant-numeric: tabular-nums; }
+.rt-takeovers { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.rt-takeover { display: grid; gap: 6px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); }
+.rt-takeover-head, .rt-takeover-steps, .rt-takeover-facts, .rt-served-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.rt-takeover-facts { gap: 2px 12px; overflow-wrap: anywhere; }
+/* The Proposals view (routing R4): rows and the selected proposal wrap inside their own boxes; the frozen Fixed and Live
+   rankings sit side by side in `.ev-rankings` (evaluation.css), whose columns are at least min(100%, 320px) wide, so at
+   375 px they stack. The proposal switch and the quiet period sit in the final fallback panel. */
+.rt-quiet { max-width: 420px; }
+.rt-props { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.rt-prop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); overflow-wrap: anywhere; }
+.rt-prop-row[aria-current='true'] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.rt-prop-models { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.rt-prop-model { display: grid; gap: 2px; flex: 1 1 220px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); overflow-wrap: anywhere; }
+.rt-prop-closure, .rt-prop-now { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.rt-prop-closure > p, .rt-prop-now > p { margin: 0; }
+.rt-proposal .panel-h > h2:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-1); }

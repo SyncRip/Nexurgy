@@ -1,0 +1,80 @@
+/* Settings → Evaluation. Everything wraps or scrolls inside its own box so the tab never widens the page at 375 px. */
+.ev-tab { display: grid; gap: 16px; min-width: 0; }
+.ev-views { display: flex; flex-wrap: wrap; gap: 5px; }
+.ev-views > .seg-btn { border: 1px solid var(--line); border-radius: var(--r-1); text-decoration: none; }
+.ev-views > .seg-btn[aria-current='page'] { background: var(--surface); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ev-note { margin: 0; color: var(--text-3); font-size: var(--fs-12); line-height: 1.65; }
+.ev-note > p { margin: 0; }
+.ev-note > p + p { margin-top: 4px; }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; color: var(--text-2); font-size: var(--fs-12); }
+.ev-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ev-actions, .ev-toolbar, .ev-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ev-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.ev-filters > .field { min-width: 140px; }
+.ev-wrap { overflow-wrap: anywhere; }
+.ev-ico { width: 13px; height: 13px; vertical-align: -2px; }
+.ev-kind-meta { display: grid; gap: 6px; font-size: var(--fs-12); }
+.ev-kind-meta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ev-models { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ev-model { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); }
+.ev-model > .check { white-space: normal; overflow-wrap: anywhere; font-weight: 500; color: var(--text); }
+/* A checkbox label of a form (the expiry dry run) wraps at 375 px instead of widening the page. */
+.ev-check { white-space: normal; overflow-wrap: anywhere; }
+.ev-reasons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); }
+.ev-reasons > li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.ev-times { display: grid; gap: 2px; }
+.ev-editor { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); }
+.ev-editor > h3 { margin: 0; font-size: var(--fs-14); overflow-wrap: anywhere; }
+.ev-stopped > summary { cursor: pointer; color: var(--text-2); font-size: var(--fs-13); padding: 4px 0; }
+.ev-stopped[open] > summary { margin-bottom: 6px; }
+/* The queue's cancel result line (tabIndex -1) takes focus by script after a sent cancel (QueueView, with `focusVisible`):
+   the app's focus ring, on the callout's corners. */
+.ev-outcome:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-2); }
+/* Scoreboard (E4 step 17): the Fixed and the Live ranking side by side, one column when narrow; never one merged card. */
+.ev-period { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.ev-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; align-items: start; min-width: 0; }
+.ev-rank { min-width: 0; }
+/* The routing line (routing R4): the open proposal with its link, or the newest check's outcome. */
+.ev-routing { overflow-wrap: anywhere; }
+.ev-routing > p { margin: 0; }
+.ev-leader { margin: 0; overflow-wrap: anywhere; }
+.ev-idents, .ev-pairs, .ev-plain { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.ev-idents > li, .ev-pairs > li { display: grid; gap: 3px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); }
+.ev-plain > li { font-size: var(--fs-13); overflow-wrap: anywhere; }
+.ev-ident-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.ev-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+/* An interval on a bar (rates 0..1, mean d -1..+1); the numbers stand beside it as text. */
+.ev-ibar { position: relative; display: inline-block; width: min(100%, 160px); height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
+.ev-ibar-range { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 4px; background: var(--accent); }
+.ev-ibar-zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--text-2); }
+.ev-fold > summary { cursor: pointer; color: var(--text-2); font-size: var(--fs-13); padding: 4px 0; }
+.ev-drill { padding-top: 6px; border-top: 1px dashed var(--line); }
+.ev-model-cell { min-width: 150px; text-align: left; font-weight: 500; }
+.ev-cmd { margin: 0; padding: 8px 10px; max-width: 100%; overflow-x: auto; white-space: pre; font-size: var(--fs-12); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-1); }
+/* Grid items down to a command block or a table box shrink below their content, so only that box scrolls at 375 px. */
+.ev-outcome, .ev-commands, .ev-commands > *, .ev-drill { min-width: 0; }
+/* The run table (12 columns) is wider than its box on a 1280 px screen in English too, so it scrolls in its own box at every
+   width and its row action (Remove) stays pinned to the box's right edge, reachable without a swipe. Separate borders move
+   with the pinned cell (collapsed ones stay behind it). */
+table.t.ev-runs { border-collapse: separate; border-spacing: 0; }
+table.t.ev-runs th.act, table.t.ev-runs td.act { position: sticky; right: 0; border-left: 1px solid var(--line); }
+table.t.ev-runs td.act { z-index: 1; background: var(--surface); }
+table.t.ev-runs td.act:empty { border-left-color: transparent; background: transparent; }
+/* A run's variant wraps only between its words (`name: value, ...`): `anywhere` would let the squeezed Setup cell shrink to
+   one character and break the text per character. */
+.ev-variant { overflow-wrap: break-word; }
+/* Reviewers (E5 step 13): the identity and the test tables (8-9 columns) scroll in their own boxes at every width, as the run
+   table, with the row action (Start a test, Cancel) pinned to the box's right edge; the lower-bound bar marks P17's pass mark. */
+table.t.ev-reviewers, table.t.ev-rtests { border-collapse: separate; border-spacing: 0; }
+table.t.ev-reviewers th.act, table.t.ev-reviewers td.act, table.t.ev-rtests th.act, table.t.ev-rtests td.act { position: sticky; right: 0; border-left: 1px solid var(--line); }
+table.t.ev-reviewers td.act, table.t.ev-rtests td.act { z-index: 1; background: var(--surface); }
+table.t.ev-reviewers td.act:empty, table.t.ev-rtests td.act:empty { border-left-color: transparent; background: transparent; }
+.ev-ibar-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+/* Narrow screens: the job table scrolls sideways in its own box, so its row action (Cancel) stays pinned to the box's right
+   edge as the run table's does at every width. */
+@media (max-width: 767px) {
+  table.t.ev-jobs { border-collapse: separate; border-spacing: 0; }
+  table.t.ev-jobs th.act, table.t.ev-jobs td.act { position: sticky; right: 0; border-left: 1px solid var(--line); }
+  table.t.ev-jobs td.act { z-index: 1; background: var(--surface); }
+  table.t.ev-jobs td.act:empty { border-left-color: transparent; background: transparent; }
+}

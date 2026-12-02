@@ -1,0 +1,22 @@
+# Local development services. Only PostgreSQL is required; the API and web app
+# run directly from server/ and web/ (see README).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: partroute-postgres
+    environment:
+      POSTGRES_USER: partroute
+      POSTGRES_PASSWORD: partroute
+      POSTGRES_DB: partroute
+    ports:
+      - "5544:5432"
+    volumes:
+      - partroute-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partroute -d partroute"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  partroute-pgdata:
